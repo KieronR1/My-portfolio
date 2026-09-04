@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-card: hsl(var(--card));
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.7s ease-in-out forwards;
+  --animate-fade-in-delay-1: fade-in 0.7s ease-in-out 0.2s forwards;
+  --animate-fade-in-delay-2: fade-in 0.7s ease-in-out 0.4s forwards;
+  --animate-fade-in-delay-3: fade-in 0.7s ease-in-out 0.6s forwards;
+  --animate-fade-in-delay-4: fade-in 0.7s ease-in-out 0.8s forwards;
+  --animate-meteor: meteor 5s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meteor {
+    0% {
+      transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+    100% {
+      transform: rotate(215deg) translateX(-500px);
+      opacity: 0;
+  }
+}
+
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 15%;
+    --card: 0 0% 98%;
+    --border: 240 5% 90%;
+    --primary: 220 90% 55%;
+    --primary-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 220 10% 6%;
+    --foreground: 220 10% 90%;
+    --card: 220 10% 10%;
+    --border: 220 10% 18%;
+    --primary: 220 90% 60%;
+    --primary-foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .container {
+    margin-inline: auto;
+    padding-inline: 2rem;
+    max-width: 100%;
+  }
+
+  @media (width >= 640px) {
+    .container {
+      max-width: 640px;
+    }
+  }
+
+  @media (width >= 768px) {
+    .container {
+      max-width: 768px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .container {
+      max-width: 1024px;
+    }
+  }
+
+  @media (width >= 1280px) {
+    .container {
+      max-width: 1280px;
+    }
+  }
+
+  @media (width >= 1400px) {
+    .container {
+      max-width: 1400px;
+    }
+  }
+
+  .text-glow {
+    @apply relative;
+    text-shadow: 0 0 10px hsl(var(--primary));
+  }
+
+  .card-hover {
+    @apply transition-transform duration-300 hover:scale-105 hover:shadow-lg;
+  }
+
+  .gradient-border {
+    @apply relative rounded-md;
+    background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
+    background-clip: padding-box;
+    border: 1px solid transparent;
+  }
+
+  .cosmic-button {
+    @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium transition-all duration-300 hover:scale-105 active:scale-95;
+    box-shadow: 0 0 10px hsl(var(--primary));
+  }
+
+  .star {
+    @apply absolute rounded-full bg-white;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
+  }
+
+  .meteor {
+    @apply absolute rounded-full;
+    background: linear-gradient(to right, white, white, transparent);
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.3);
+    animation-fill-mode: both;
+    transform-origin: center;
+  }
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+} 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "../lib/utils";
 
 const NavItems = [
@@ -32,7 +33,7 @@ export const Navbar = () => {
       )}
     >
       
-      <div className="container flex items-center justify-between md:pr-16">
+      <div className="container flex items-center justify-between">
         <a href="#hero" className="flex items-center text-xl font-bold text-primary">
           <span className="relative z-10">
             <span className="text-glow text-foreground">Kieron's</span> Portfolio
@@ -40,7 +41,7 @@ export const Navbar = () => {
         </a>
 
         {/* Desktop navigation links */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="mr-12 hidden items-center gap-6 md:flex">
           {NavItems.map((item) => (
             <a key={item.name} href={item.href} className="text-sm text-foreground/80 hover:text-primary transition-colors duration-300">
               {item.name}
@@ -49,9 +50,19 @@ export const Navbar = () => {
         </div>
 
 
+        {/* Mobile menu toggle button */}
+        <button onClick={() => setIsMenuOpen((prev) => !prev)}
+          className="mr-12 md:hidden p-2 text-foreground z-40"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+
+        </button>
+
+
 
         {/* Mobile navigation menu */}
-        <div className={cn("fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
+        <div className={cn("fixed inset-0 bg-background/95 backdrop-blur-md z-30 flex flex-col items-center justify-center",
           "transition-all duration-300 md:hidden",
           isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}> 

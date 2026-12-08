@@ -66,7 +66,7 @@ export const StarBackground = () => {
       {stars.map((star) => (
         <div
           key={star.id}
-          className="absolute rounded-full bg-white"
+          className="star animate-pulse-subtle"
           style={{
             width: `${star.size}px`,
             height: `${star.size}px`,

@@ -3,36 +3,27 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const ThemeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  // Lazy initial state: this function runs once, on the first render only,
+  // so the saved theme is read before anything is drawn.
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem("theme") === "dark"
+  );
 
+  // State is the single source of truth. Whenever it changes, this effect
+  // pushes it out to the two things React doesn't control: the <html> class
+  // and localStorage.
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    if (storedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDarkMode(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      setIsDarkMode(false);
-    }
-  }, []);
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
 
-  const toggleTheme = () => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDarkMode(true);
-    }
-  };
+  const toggleTheme = () => setIsDarkMode((prev) => !prev);
 
   return (
     <button
       onClick={toggleTheme}
       className={cn(
-        "fixed right-5 top-5 z-50 rounded-full p-2 transition-colors duration-300 md:top-20 xl:top-5",
+        "fixed right-5 top-5 z-50 rounded-full p-2 transition-colors duration-300",
         "focus:outline-none"
       )}
       aria-label="Toggle dark mode"
